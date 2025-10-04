@@ -1,0 +1,23 @@
+version: "3.9"
+
+services:
+  sailer-service:
+    build:
+      context: .
+      dockerfile: fastapi_service/Dockerfile
+    image: sailer-service:latest
+    container_name: sailer-service
+    environment:
+      - APP_NAME=sailer-service
+      - TEXTGEN_MODEL=${TEXTGEN_MODEL:-sshleifer/tiny-gpt2}
+      - EMBEDDINGS_MODEL=${EMBEDDINGS_MODEL:-sentence-transformers/all-MiniLM-L6-v2}
+      - HF_HOME=/models
+      - TRANSFORMERS_CACHE=/models
+    ports:
+      - "8000:8000"
+    volumes:
+      - hf_model_cache:/models
+
+volumes:
+  hf_model_cache:
+    driver: local

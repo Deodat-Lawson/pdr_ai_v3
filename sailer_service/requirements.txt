@@ -1,0 +1,9 @@
+fastapi==0.114.2
+uvicorn[standard]
+transformers==4.27.1
+torch==2.5.1         
+tokenizers==0.13.3    
+numpy
+gunicorn==21.2.0
+uvicorn[standard]==0.30.6
+
